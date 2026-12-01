@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t5tl d5tl">
+<title id="t5tl">规则账本与三态决策合成</title>
+<desc id="d5tl">一个文档依次经过四条带版本号的规则：语言得分通过、短行占比命中硬规则、重复行字符占比未命中、终止标点占比落入复核区间；决策合成后输出 drop，并把每条规则的命中原因写入 filter_trace。</desc>
+<rect width="1200" height="420" rx="22" fill="#fbfdfb" stroke="#dce5e3"/>
+<g font-family="Inter,Arial,'Microsoft YaHei',sans-serif">
+<text x="600" y="34" text-anchor="middle" font-size="15" fill="#536b75">每条规则独立记录命中与版本，最后由决策合成器输出 keep / review / drop</text>
+<rect x="38" y="96" width="196" height="176" rx="14" fill="#e8f0f7" stroke="#91abc0"/>
+<text x="136" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#284b61">DOCUMENT</text>
+<text x="136" y="164" text-anchor="middle" font-size="13" fill="#304c5d">doc_id · url</text>
+<text x="136" y="192" text-anchor="middle" font-size="13" fill="#304c5d">text · language</text>
+<text x="136" y="220" text-anchor="middle" font-size="13" fill="#304c5d">长度 · 来源</text>
+<text x="136" y="250" text-anchor="middle" font-size="12" fill="#536b75">不可变输入</text>
+<rect x="284" y="82" width="470" height="48" rx="10" fill="#e4f3f1" stroke="#86bdb5"/>
+<text x="302" y="112" font-size="13" font-weight="700" fill="#176d6b">language_score ≥ 0.65</text>
+<text x="620" y="112" font-size="13" fill="#176d6b">通过 · v2.1</text>
+<rect x="284" y="146" width="470" height="48" rx="10" fill="#fff0e9" stroke="#dfab97"/>
+<text x="302" y="176" font-size="13" font-weight="700" fill="#a34d35">short_line_share ≥ 0.67</text>
+<text x="596" y="176" font-size="13" fill="#a34d35">命中 0.71 · v1.0</text>
+<rect x="284" y="210" width="470" height="48" rx="10" fill="#f1f4f2" stroke="#c3d0cb"/>
+<text x="302" y="240" font-size="13" font-weight="700" fill="#39474c">dup_line_char_ratio ≥ 0.10</text>
+<text x="588" y="240" font-size="13" fill="#536b75">未命中 0.02 · v1.0</text>
+<rect x="284" y="274" width="470" height="48" rx="10" fill="#fff4df" stroke="#dfbf7d"/>
+<text x="302" y="304" font-size="13" font-weight="700" fill="#93641c">ends_punct_ratio ≤ 0.12</text>
+<text x="592" y="304" font-size="13" fill="#93641c">中间区 0.09 · v1.0</text>
+<g stroke="#6d8790" stroke-width="2" fill="none"><path d="M234 184 H272"/></g><g fill="#6d8790"><path d="M265 177 L281 184 L265 191Z"/></g>
+<rect x="812" y="146" width="164" height="112" rx="14" fill="#f0eef9" stroke="#b0a7d3"/>
+<text x="894" y="180" text-anchor="middle" font-size="14" font-weight="700" fill="#665b9a">决策合成</text>
+<text x="894" y="206" text-anchor="middle" font-size="12" fill="#514780">硬规则优先</text>
+<text x="894" y="228" text-anchor="middle" font-size="12" fill="#514780">软规则→复核</text>
+<g stroke="#6d8790" stroke-width="2" fill="none"><path d="M754 106 H894 V140"/><path d="M754 170 H812"/><path d="M754 234 H894 V262"/><path d="M754 298 H894 V262"/></g>
+<rect x="1012" y="118" width="152" height="60" rx="10" fill="#fff0e9" stroke="#dfab97"/>
+<text x="1088" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#a34d35">drop</text>
+<text x="1088" y="166" text-anchor="middle" font-size="12" fill="#a34d35">硬规则命中</text>
+<text x="284" y="368" font-size="12" fill="#536b75">filter_trace 记录：规则名 · 阈值 · 版本 · 观测值 · 结果（本图为教学示意，数值是合成样本）</text>
+<g stroke="#6d8790" stroke-width="2" fill="none"><path d="M976 202 H1012"/></g><g fill="#6d8790"><path d="M1005 195 L1021 202 L1005 209Z"/></g>
+</g>
+</svg>
