@@ -33,7 +33,7 @@
 <section id="why">
 <h2>URL 不是内容质量的充分统计量</h2>
 <p>URL 过滤的优势是便宜：当采集索引或 WARC 元数据已经提供 URL 时，可以在昂贵的 HTML 解析、正文抽取和模型评分之前完成规则检查。对未来的定向抓取任务，它甚至可以在发起网络请求之前执行。这里要区分两种时点：过滤 Common Crawl 已有归档时，通常是在读取记录元数据后、解析正文前；控制一个新爬虫时，才可能在下载前拦截。</p>
-<p>但同一个域名可以同时托管高质量论文、用户评论、广告和垃圾页；一个域名流量很高，也可能只是大型百科或文档站。URL 信号适合做 <strong>路由、策略约束和风险提示</strong>，不能单独证明正文“低质量”。</p>
+<p>但同一个域名可以同时托管高质量论文、用户评论、广告和垃圾页；一个域名流量很高，也可能只是大型百科或文档站。URL 信号适合做 <strong>路由、策略约束和风险提示</strong>，不能单独证明正文“低质量”。图 1 把这种用法画成一条元数据链路：解析、规范化与规则检查在正文解析之前跑完，输出是保留、隔离还是丢弃，而不是一个质量分数。</p>
 <figure class="diagram"><img src="assets/diagrams/ch06-url-pipeline.svg" alt="URL 元数据经过解析、规范化、域名与 URL 规则检查，再进入保留、隔离或丢弃决策"><figcaption>图 1 · URL 过滤应保留规则命中原因和策略版本；无法确定的样本可以进入复核桶，而不是默认删除。</figcaption></figure>
 </section>
 <section id="semantics">
@@ -45,7 +45,7 @@
 <tr><td>path</td><td>按 RFC 规则处理 percent-encoding 与 dot-segment</td><td>不要统一小写；尾部斜杠是否等价取决于站点</td></tr>
 <tr><td>query</td><td>只移除已确认的跟踪参数，如 utm_source</td><td>不要默认删除 id、page、lang、q 等业务参数，也不要随意重排</td></tr>
 </tbody></table></div>
-<p>例如 <code>https://EXAMPLE.org/Docs/Intro?lang=zh</code> 与 <code>https://example.org/docs/intro?lang=zh</code> 的 host 等价，但 path 的大小写可能改变资源。规范化应是一个可版本化的策略函数，而不是一条“全部 lower()”的捷径。</p>
+<p>例如 <code>https://EXAMPLE.org/Docs/Intro?lang=zh</code> 与 <code>https://example.org/docs/intro?lang=zh</code> 的 host 等价，但 path 的大小写可能改变资源。规范化应是一个可版本化的策略函数，而不是一条“全部 lower()”的捷径。如图 2 所示，同一个函数里有两个性质的改写：通用语法允许的直接改，path 与 query 的等价性必须拿站点证据才能改。</p>
 <figure class="diagram"><img src="assets/diagrams/ch06-normalization.svg" alt="保守的 URL 规范化流程：原始 URL 先解析为组件，只对 scheme、host、默认端口和点段做通用语法规范化，path 与 query 的大小写及业务参数需要站点证据，输出保留原始 URL 和策略版本"><figcaption>图 2 · 规范化必须分开处理“通用语法授权改写”与“站点特定等价”：前者可安全自动化，后者需要独立证据并随策略版本一起记录。</figcaption></figure>
 </section>
 <section id="policy">
