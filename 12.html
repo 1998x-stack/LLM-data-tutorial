@@ -14,7 +14,8 @@
 <main id="content" class="article-main"><article>
 <header class="article-hero"><p class="eyebrow">MODULE 12 / LLM DATA ENGINEERING</p><h1>LLM 辅助数据标注</h1><p class="dek">构建可复现的 LLM 标注协议：Rubric、结构化输出、一致性、偏差审计、不确定性路由与蒸馏。</p><div class="article-meta"><span>研究方法 · 数学机制 · 工程实现</span><span>研究生进阶</span></div></header>
 <div class="lead-note"><strong>本章问题</strong><p>当语料规模达到数十亿文档时，人工逐条标注不可行；但把 LLM 的分数直接当作真值也不可靠。工程目标不是“让模型代替人”，而是建立一个可复现、可审计、能把不确定样本送回人工的测量协议。</p></div>
-<section id="pipeline"><h2>标注是一条测量流水线，不是一句 Prompt</h2><figure class="diagram"><img src="assets/diagrams/ch12-annotation-loop.svg" alt="任务定义、分层抽样、LLM 结构化标注、schema 校验、人工复核与版本化标签形成闭环"><figcaption>图 1 · Rubric、样本设计、模型版本、结构校验和人工裁决共同决定标签质量；只保存最终分数会丢失测量过程。</figcaption></figure>
+<section id="pipeline"><h2>标注是一条测量流水线，不是一句 Prompt</h2>
+<p>图 1 把这条流水线画成闭环：任务定义、分层抽样、LLM 结构化标注、schema 校验、人工复核与版本化标签各是一个环节，任何一环变都要重开一轮。</p><figure class="diagram"><img src="assets/diagrams/ch12-annotation-loop.svg" alt="任务定义、分层抽样、LLM 结构化标注、schema 校验、人工复核与版本化标签形成闭环"><figcaption>图 1 · Rubric、样本设计、模型版本、结构校验和人工裁决共同决定标签质量；只保存最终分数会丢失测量过程。</figcaption></figure>
 <p>推荐将每个标注任务拆成六个可版本化对象：<strong>构念定义、评分 Rubric、样本抽样策略、Prompt 模板、裁判模型配置、人工裁决规则</strong>。任何一个对象发生变化，都应提升标注版本，而不是把新旧标签混在同一列里。</p>
 </section>
 <section id="rubric"><h2>先写 Rubric：让评分锚点可操作</h2><p>以教育价值为例，评分应关注文本是否真正解释了概念、提供步骤或推理、组织知识关系，以及读者能否据此学习。不要把“文风正式”“篇幅长”“来源有名”偷偷混进教育价值的定义。</p>
@@ -45,7 +46,8 @@ Document:
 <div class="math-scroll" tabindex="0" role="region" aria-label="Cohen kappa 公式，可横向滚动"><math display="block" aria-label="Cohen kappa 等于观察一致率减去偶然一致率，再除以一减偶然一致率"><mrow><mi>κ</mi><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mi>o</mi></msub><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>e</mi></msub></mrow></mfrac></mrow></math></div>
 <p>建议同时报告：人–人基线、人–LLM 一致性、各类别混淆矩阵、分层结果、重测稳定性，以及人工裁决比例。总体 agreement 可能被占比最大的类别主导；必须查看少数类和边界分数。2026 年 AACL 的一项系统调查分析了 665 篇 NLP 论文，发现 Cohen’s κ 经常被不区分任务类型地使用，而连续评分任务更适合考虑 ICC；报告一致性指标时必须先判断量表类型。</p>
 </section>
-<section id="bias"><h2>LLM 裁判会有哪些偏差？</h2><figure class="diagram"><img src="assets/diagrams/ch12-bias-audit.svg" alt="通过交换 A/B 位置、匹配回答长度、隐藏来源信息、与人工和其他模型对照来审计 LLM 标注偏差"><figcaption>图 2 · 四种可执行审计：位置、冗长度、来源线索和参照标注。稳定地重复同一种偏差，不代表标注有效。</figcaption></figure>
+<section id="bias"><h2>LLM 裁判会有哪些偏差？</h2>
+<p>偏差不能被“换一个更大的模型”直接消掉，只能被具体审计出来。图 2 列的是四种可执行的审计动作，每一个都对应一种可观察的偏差。<figure class="diagram"><img src="assets/diagrams/ch12-bias-audit.svg" alt="通过交换 A/B 位置、匹配回答长度、隐藏来源信息、与人工和其他模型对照来审计 LLM 标注偏差"><figcaption>图 2 · 四种可执行审计：位置、冗长度、来源线索和参照标注。稳定地重复同一种偏差，不代表标注有效。</figcaption></figure>
 <p>MT-Bench / Chatbot Arena 的 LLM-as-a-Judge 研究指出，LLM 裁判可能受到位置、冗长度和自我偏好等偏差影响。对于 pairwise 标注，随机交换 A/B 顺序并比较选择是否翻转；对于单文档评分，隐藏域名、作者和来源声誉，避免模型凭外部线索打分。</p>
 <p>FineWeb-Edu 的公开说明也提供一个重要反例：不同教师模型的评分分布可能有系统性偏移。Mixtral 8×7B 更容易给高分；把多个模型分数简单平均会把整体分布向右推。作者报告，基于 jury 标签训练的分类器在他们的实验中反而不如基于 Llama 3 标签的分类器。因此，“多模型投票”不是自动去偏的魔法。</p>
 </section>
