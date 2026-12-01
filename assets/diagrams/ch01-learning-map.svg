@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" role="img" aria-labelledby="t01map d01map">
+<title id="t01map">28 章的学习路径：主线顺序与横切层</title>
+<desc id="d01map">主线分两行：全景、采集与提取、规范化与过滤、去重与相似性、质量与污染，然后回到混合、词表与 tokenization、领域适配，最后进入综合实战；横切层列出系统与工具链章节和前沿与自动化章节，它们不占用主线顺序。</desc>
+<rect width="1200" height="440" rx="22" fill="#fbfdfb" stroke="#dce5e3"/>
+<g font-family="Inter,Arial,'Microsoft YaHei',sans-serif">
+<text x="600" y="30" text-anchor="middle" font-size="15" fill="#536b75">主线回答“先做什么”，横切层回答“在什么约束下做”</text>
+<rect x="40" y="96" width="200" height="90" rx="12" fill="#eef3f7" stroke="#91abc0"/><text x="140" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#284b61">01 全景</text><text x="140" y="154" text-anchor="middle" font-size="12" fill="#536b75">系统边界与数据契约</text>
+<rect x="270" y="96" width="200" height="90" rx="12" fill="#eef3f7" stroke="#91abc0"/><text x="370" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#284b61">02–03 采集与提取</text><text x="370" y="154" text-anchor="middle" font-size="12" fill="#536b75">快照、归档、正文</text>
+<rect x="500" y="96" width="200" height="90" rx="12" fill="#f0eef9" stroke="#b0a7d3"/><text x="600" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#665b9a">04–06 过滤</text><text x="600" y="154" text-anchor="middle" font-size="12" fill="#536b75">语言、URL、启发式</text>
+<rect x="730" y="96" width="200" height="90" rx="12" fill="#f0eef9" stroke="#b0a7d3"/><text x="830" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#665b9a">07–09 去重</text><text x="830" y="154" text-anchor="middle" font-size="12" fill="#536b75">精确、MinHash、粒度</text>
+<rect x="960" y="96" width="200" height="90" rx="12" fill="#fff4df" stroke="#dfbf7d"/><text x="1060" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#93641c">10–13 质量与污染</text><text x="1060" y="154" text-anchor="middle" font-size="12" fill="#536b75">PPL、分类器、标注</text>
+<rect x="40" y="216" width="200" height="90" rx="12" fill="#e4f3f1" stroke="#86bdb5"/><text x="140" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#176d6b">14 混合配比</text><text x="140" y="274" text-anchor="middle" font-size="12" fill="#536b75">文档比例 ≠ token 比例</text>
+<rect x="270" y="216" width="200" height="90" rx="12" fill="#e4f3f1" stroke="#86bdb5"/><text x="370" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#176d6b">19–20 表示</text><text x="370" y="274" text-anchor="middle" font-size="12" fill="#536b75">BPE 与词表</text>
+<rect x="500" y="216" width="200" height="90" rx="12" fill="#e4f3f1" stroke="#86bdb5"/><text x="600" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#176d6b">22 领域适配</text><text x="600" y="274" text-anchor="middle" font-size="12" fill="#536b75">继续预训练与配比</text>
+<rect x="960" y="216" width="200" height="90" rx="12" fill="#fdf4f0" stroke="#dfab97"/><text x="1060" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#a34d35">28 综合实战</text><text x="1060" y="274" text-anchor="middle" font-size="12" fill="#536b75">契约 + 流水线 + 验收</text>
+<g stroke="#6d8790" stroke-width="2.5" fill="none"><path d="M242 141 H266"/><path d="M472 141 H496"/><path d="M702 141 H726"/><path d="M932 141 H956"/><path d="M242 261 H266"/><path d="M472 261 H496"/></g>
+<g fill="#6d8790"><path d="M259 134 L275 141 L259 148Z"/><path d="M489 134 L505 141 L489 148Z"/><path d="M719 134 L735 141 L719 148Z"/><path d="M949 134 L965 141 L949 148Z"/><path d="M259 254 L275 261 L259 268Z"/><path d="M489 254 L505 261 L489 268Z"/></g>
+<path d="M1060 186 V204 H140 V210" fill="none" stroke="#6d8790" stroke-width="2.5"/><path d="M133 209 L147 209 L140 223Z" fill="#6d8790"/>
+<path d="M706 261 H952" fill="none" stroke="#6d8790" stroke-width="2.5"/><path d="M949 254 L965 261 L949 268Z" fill="#6d8790"/>
+<text x="600" y="330" font-size="13" font-weight="700" fill="#536b75">横切层：不占用主线顺序，但任何阶段都可能用到</text>
+<rect x="40" y="344" width="540" height="76" rx="12" fill="#eef3f7" stroke="#91abc0"/>
+<text x="62" y="372" font-size="13" font-weight="700" fill="#284b61">系统与工具链 · 15–17、23–24</text>
+<text x="62" y="396" font-size="12" fill="#536b75">分布式执行、存储布局、可复现性、DataTrove 与 Dolma 工具链</text>
+<rect x="620" y="344" width="540" height="76" rx="12" fill="#f6f4fb" stroke="#b0a7d3"/>
+<text x="642" y="372" font-size="13" font-weight="700" fill="#665b9a">前沿与自动化 · 21、25–27，以及 18 质量评估</text>
+<text x="642" y="396" font-size="12" fill="#536b75">合成数据、范式对比、自动化准备、在线选择，以及统一的评估口径</text>
+</g>
+</svg>
