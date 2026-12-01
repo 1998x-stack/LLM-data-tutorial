@@ -20,7 +20,7 @@
 <div class="callout warning"><strong>纠正旧版关键事实：</strong>FineWeb-Edu 并非使用 fastText。公开的 FineWeb-Edu classifier 是基于 Snowflake Arctic Embed 的 BERT-like 回归模型，带单一标量回归输出。</div>
 </section>
 <section id="pipeline"><h2>FineWeb-Edu：Teacher → Labels → Student → Filter</h2>
-<p>图 1 是这一节的骨架，四个方框依次是：大模型在有限样本上打分、训练一个能批量打分的学生回归器、按阈值把连续分数变成保留/丢弃、再抽样人工审计。下面按这四步走。</p>
+<p>图 1 把这条链路画成五个方框，但不与下面的小节逐框一一对应：网页样本（抽样 + 分层）交给教师模型 Llama 3 70B 按 0–5 分 rubric 打分，产出带审计抽样的合成标签集，这些标签用来训练学生回归器（Snowflake Arctic Embed + 回归头），最后由阈值决策把连续分数变成保留 / 复核 / 抽样。下面按三步讲清这条链路——先构建教师标签，再训练学生回归器，最后把分数变成决策；图中「人工审计」这一环节的落地建议放在本章末尾的失败模式一节，不单独成步。</p>
 <figure class="diagram"><img src="assets/diagrams/ch11-edu-labeling.svg" alt="FineWeb-Edu 先由 Llama 3 70B 给网页样本评分，再训练基于 Snowflake Arctic Embed 的学生回归模型，最后按阈值筛选并人工审计"><figcaption>图 1 · 大模型负责在有限样本上生成监督信号，轻量学生模型负责把判断扩展到大规模语料；标签噪声和学生模型误差是两层不同问题。</figcaption></figure>
 <h3>第一步：构建教师标签</h3><p>FineWeb-Edu 数据集说明记录：使用 Llama 3 70B Instruct 对 500,000 个 FineWeb 样本按 0–5 分标注教育价值，并围绕小学和初中知识设计评分焦点，避免模型把“技术术语密集”直接等同于“更有教育价值”。这是一项任务定义，不是跨所有学科和年龄段的通用教育量表。</p>
 <h3>第二步：训练学生回归器</h3><p>公开模型卡说明，训练集包含 450,000 条 Llama 3 标注样本；模型以 Snowflake Arctic Embed 为底座，增加单一回归头。模型卡描述冻结 encoder / embedding 层、训练回归头 20 个 epoch，学习率为 3×10<sup>−4</sup>。这说明学生模型学习的是教师分数的近似，而不是直接学习人类真值。</p>
