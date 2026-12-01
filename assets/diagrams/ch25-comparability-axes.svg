@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="t25cmp d25cmp">
+<title id="t25cmp">可比较与不可比较的两种研究设置</title>
+<desc id="d25cmp">左侧设置只有数据处理策略一行不同，其余六行相同，因此差异可以归因到策略；右侧设置的模型、token 预算、tokenizer、语料快照、策略与评测协议都不同，只能比较设计目标，不能按榜单数值排序。</desc>
+<rect width="1200" height="400" rx="22" fill="#fbfdfb" stroke="#dce5e3"/>
+<g font-family="Inter,Arial,'Microsoft YaHei',sans-serif">
+<text x="600" y="32" text-anchor="middle" font-size="15" fill="#536b75">只动一根轴，差异才归因得清楚</text>
+<rect x="40" y="60" width="540" height="290" rx="16" fill="#f2f8f6" stroke="#86bdb5"/>
+<text x="66" y="92" font-size="14" font-weight="700" fill="#176d6b">设置 A：受控消融</text>
+<text x="66" y="124" font-size="13" fill="#29484a">模型架构与参数量</text><rect x="446" y="106" width="64" height="26" rx="6" fill="#e4f3f1" stroke="#86bdb5"/><text x="478" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#176d6b">同</text>
+<text x="66" y="162" font-size="13" fill="#29484a">token 预算与步数</text><rect x="446" y="144" width="64" height="26" rx="6" fill="#e4f3f1" stroke="#86bdb5"/><text x="478" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#176d6b">同</text>
+<text x="66" y="200" font-size="13" fill="#29484a">tokenizer 与上下文长度</text><rect x="446" y="182" width="64" height="26" rx="6" fill="#e4f3f1" stroke="#86bdb5"/><text x="478" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#176d6b">同</text>
+<text x="66" y="238" font-size="13" fill="#29484a">语料快照与来源范围</text><rect x="446" y="220" width="64" height="26" rx="6" fill="#e4f3f1" stroke="#86bdb5"/><text x="478" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#176d6b">同</text>
+<text x="66" y="276" font-size="13" font-weight="700" fill="#a34d35">数据处理策略（待研究）</text><rect x="446" y="258" width="64" height="26" rx="6" fill="#fff0e9" stroke="#dfab97"/><text x="478" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#a34d35">异</text>
+<text x="66" y="314" font-size="13" fill="#29484a">评测套件与去污染方法</text><rect x="446" y="296" width="64" height="26" rx="6" fill="#e4f3f1" stroke="#86bdb5"/><text x="478" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="#176d6b">同</text>
+<text x="66" y="340" font-size="12" fill="#176d6b">结论：差异可以归因到策略，但结论仍受该快照与评测集限制。</text>
+<rect x="620" y="60" width="540" height="290" rx="16" fill="#fdf4f0" stroke="#dfab97"/>
+<text x="646" y="92" font-size="14" font-weight="700" fill="#a34d35">设置 B：跨论文并列</text>
+<text x="646" y="124" font-size="13" fill="#713e2e">模型架构与参数量</text><rect x="1026" y="106" width="64" height="26" rx="6" fill="#fff0e9" stroke="#dfab97"/><text x="1058" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#a34d35">异</text>
+<text x="646" y="162" font-size="13" fill="#713e2e">token 预算与步数</text><rect x="1026" y="144" width="64" height="26" rx="6" fill="#fff0e9" stroke="#dfab97"/><text x="1058" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#a34d35">异</text>
+<text x="646" y="200" font-size="13" fill="#713e2e">tokenizer 与上下文长度</text><rect x="1026" y="182" width="64" height="26" rx="6" fill="#fff0e9" stroke="#dfab97"/><text x="1058" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#a34d35">异</text>
+<text x="646" y="238" font-size="13" fill="#713e2e">语料快照与来源范围</text><rect x="1026" y="220" width="64" height="26" rx="6" fill="#fff0e9" stroke="#dfab97"/><text x="1058" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#a34d35">异</text>
+<text x="646" y="276" font-size="13" fill="#713e2e">数据处理策略</text><rect x="1026" y="258" width="64" height="26" rx="6" fill="#fff0e9" stroke="#dfab97"/><text x="1058" y="276" text-anchor="middle" font-size="12" font-weight="700" fill="#a34d35">异</text>
+<text x="646" y="314" font-size="13" fill="#713e2e">评测套件与去污染方法</text><rect x="1026" y="296" width="64" height="26" rx="6" fill="#fff0e9" stroke="#dfab97"/><text x="1058" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="#a34d35">异</text>
+<text x="646" y="340" font-size="12" fill="#a34d35">结论：只能比较设计目标与方法假设，不能按数值排名。</text>
+<text x="40" y="376" font-size="12" fill="#536b75">同一行内“相同”的判定需要报告可核对的信息：模型规格、token 预算口径、tokenizer 版本、快照标识与评测协议，缺一项就降级为“未充分说明”。</text>
+</g>
+</svg>

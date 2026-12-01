@@ -30,7 +30,8 @@
 <section id="comparability"><h2>跨论文比较的最低公平条件</h2>
 <p>若要比较两种清洗策略的下游效果，至少应固定或明确说明：</p>
 <ul><li>模型架构、参数量、初始化和训练配方；</li><li>训练 token budget、tokenizer 与上下文长度；</li><li>语料 snapshot、来源范围、保留量和重复处理；</li><li>benchmark 版本、split、去污染方法和评分方向；</li><li>训练步数、随机种子、评测次数与不确定性。</li></ul>
-<p>如果这些条件不同，正确做法是比较“设计目标、数据范围和方法假设”，而不是按一列 benchmark 数值排序。数据质量也不等于单一分数：覆盖、可靠性、冗余、隐私、许可和下游效用应分别报告。</p></section>
+<p>如果这些条件不同，正确做法是比较“设计目标、数据范围和方法假设”，而不是按一列 benchmark 数值排序。数据质量也不等于单一分数：覆盖、可靠性、冗余、隐私、许可和下游效用应分别报告。</p>
+<figure class="diagram"><img src="assets/diagrams/ch25-comparability-axes.svg" alt="受控消融与跨论文并列两种设置下六根对比轴的异同"><figcaption>图 2 · 同一张表可以有两种读法：只有当其余五根轴都固定（或至少被明确说明）时，下游指标差异才能归因到数据处理策略；否则只能比较设计目标。右侧“异”不等于研究质量差，只意味着不能直接排序。</figcaption></figure></section>
 <section id="metrics"><h2>比较过滤器：不要只看 Accuracy</h2>
 <p>对人工抽检的二分类结果，至少报告 precision、recall 和 F1。若过滤器的正类定义为“应该移除”，高 precision 表示移除的样本大多确实应移除；高 recall 表示被判定应移除的样本较少漏掉。实际使用时还要报告被保留数据的分布变化，因为相同 F1 可能造成完全不同的语料偏移。</p>
 <div class="math-scroll" tabindex="0" role="region" aria-label="Precision Recall F1 公式"><math display="block" aria-label="precision 等于 TP 除以 TP 加 FP；recall 等于 TP 除以 TP 加 FN；F1 等于二乘 precision 乘 recall 除以二者之和"><mrow><mi>Precision</mi><mo>=</mo><mfrac><mi>TP</mi><mrow><mi>TP</mi><mo>+</mo><mi>FP</mi></mrow></mfrac><mo>,</mo><mspace width="1em"/><mi>Recall</mi><mo>=</mo><mfrac><mi>TP</mi><mrow><mi>TP</mi><mo>+</mo><mi>FN</mi></mrow></mfrac></mrow></math><math display="block" aria-label="F1 等于二乘 Precision 乘 Recall 除以 Precision 加 Recall"><mrow><msub><mi>F</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mi>Precision</mi><mo>×</mo><mi>Recall</mi></mrow><mrow><mi>Precision</mi><mo>+</mo><mi>Recall</mi></mrow></mfrac></mrow></math></div>
