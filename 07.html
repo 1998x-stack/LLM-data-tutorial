@@ -33,7 +33,7 @@
 <section id="why">
 <h2>重复不是小问题：它会改变训练样本的权重</h2>
 <p>网页聚合、镜像、模板和跨站转载会让相同片段重复出现。重复内容不只是浪费 token 预算，还可能放大某些稀有字符串，使模型更容易记住并逐字输出。Lee et al. 在 ACL 2022 的研究中发现，所研究语言模型数据集含有大量近重复样本与长重复片段；他们提出的去重方法降低了训练数据记忆文本的生成频率，并减少了 train–test overlap。论文摘要中的数值属于该研究的模型和数据设置，不能直接外推成所有语料的固定收益。</p>
-<p>精确去重的第一步不是选 SHA-256，而是定义“相同”：原始字节相同？Unicode 规范化后相同？空白折叠后相同？段落相同？每一种规范化都会改变等价类。</p>
+<p>精确去重的第一步不是选 SHA-256，而是定义“相同”：原始字节相同？Unicode 规范化后相同？空白折叠后相同？段落相同？每一种规范化都会改变等价类。图 1 把这一步放在整条链的起点：规范化策略先定等价类，再算指纹，命中后还要做精确校验和保留选择。</p>
 </section>
 <section id="fingerprint">
 <h2>内容指纹：把长文本映射为固定长度键</h2>
@@ -66,7 +66,7 @@ def exact_duplicate(candidate, store):
 <div class="math-scroll" tabindex="0" role="region" aria-label="Bloom Filter 假阳性概率公式，可横向滚动" data-math-scroll><math display="block" aria-label="假阳性概率约等于一减 exp 负 k n 除以 m 的 k 次方"><mrow><msub><mi>p</mi><mtext>fp</mtext></msub><mo>≈</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>kn</mi><mo>/</mo><mi>m</mi></mrow></msup><mo>)</mo></mrow><mi>k</mi></msup></mrow></math></div>
 <p>固定 <math aria-label="位数 m 与哈希个数 n"><mi>m</mi><mo>,</mo><mi>n</mi></math> 时，最优哈希函数数约为 <math aria-label="k 星号等于 m 除以 n 再乘 ln 2"><msup><mi>k</mi><mo>∗</mo></msup><mo>=</mo><mo>(</mo><mi>m</mi><mo>/</mo><mi>n</mi><mo>)</mo><mi>ln</mi><mn>2</mn></math>。若目标假阳性率为 <math aria-label="假阳性率 p"><mi>p</mi></math>，可反推位数组规模 <math aria-label="m 约等于负 n 乘 ln p 除以 ln 2 的平方"><mi>m</mi><mo>≈</mo><mo>−</mo><mi>n</mi><mi>ln</mi><mi>p</mi><mo>/</mo><msup><mrow><mo>(</mo><mi>ln</mi><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup></math>。这些是经典近似设计公式；实际误判率还受哈希实现、容量估计、并发插入和数据分布影响。</p>
 <figure class="diagram"><img src="assets/diagrams/ch07-bloom.svg" alt="Bloom Filter 插入时设置多个 bit，查询时任意 bit 为零表示确定不存在，全部为一只表示可能存在"><figcaption>图 2 · Bloom Filter 的语义是“Definitely not”与“Maybe”，不是精确的 yes/no 集合。</figcaption></figure>
-<div class="callout warning"><strong>关键工程边界：</strong>如果把 Bloom Filter 当作最终去重依据，“可能存在”就会直接删除文档，false positive 会造成误删。更安全的结构是 Bloom Filter 作为前置缓存：返回 definitely-not 时跳过昂贵查表；返回 maybe 时再到精确哈希集合或数据库核验。</div>
+<div class="callout warning"><strong>关键工程边界：</strong>如果把 Bloom Filter 当作最终去重依据，“可能存在”就会直接删除文档，false positive 会造成误删。更安全的结构是 Bloom Filter 作为前置缓存：返回 definitely-not 时跳过昂贵查表；返回 maybe 时再到精确哈希集合或数据库核验。图 2 标的正是这两种返回值的强弱。</div>
 </section>
 <section id="pipeline">
 <h2>流式精确去重的两层结构</h2>
