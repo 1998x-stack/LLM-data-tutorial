@@ -49,6 +49,7 @@ dolma tokens \
 </section>
 <section id="bloom"><h2>Bloom filter 的“可能重复”不是精确事实</h2>
 <p>Dolma 文档明确说明其去重使用内存 Bloom filter，因此存在 false positives：某个从未出现过的项目也可能被误判为已出现。Bloom filter 适合高吞吐地标记候选重复，但不能把一次命中解释为数学上确定的重复关系。</p>
+<figure class="diagram"><img src="assets/diagrams/ch24-bloom-semantics.svg" alt="新文档哈希到 bit array 后命中的语义与两向误差"><figcaption>图 2 · 两个方向的结论不对称：位全为 1 只能说明“可能已插入”，而存在 0 位则说明这个 key 确实未插入。误报只会多删、不会漏删，所以它的代价是可恢复的数据损失而不是“漏掉脏数据”。</figcaption></figure>
 <p>因此，设计去重策略时要保存预计文档数、目标 false-positive rate、key 定义、输入顺序、Bloom filter 文件和处理配置。对误删成本很高的语料，应加入精确二次校验或人工抽样，估计误报带来的数据损失。</p></section>
 <section id="mixing"><h2>文档采样比例不等于 token 暴露比例</h2>
 <p>多源混合时，stream 的文档数、字节数和 token 数可能相差很大。若第 <math aria-label="i"><mi>i</mi></math> 个来源实际贡献 <math aria-label="T i"><msub><mi>T</mi><mi>i</mi></msub></math> 个 token，则其 token share 为：</p>

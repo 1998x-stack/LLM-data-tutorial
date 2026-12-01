@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-labelledby="t24bf d24bf">
+<title id="t24bf">Bloom filter 的命中语义与两向误差</title>
+<desc id="d24bf">新文档经 k 次哈希映射到 bit array 的若干位置；若所有位置都已被置位，则标记为候选重复；由于位可以被不同文档共同置位，命中只是“可能重复”，而未被置位则说明此前未插入过该 key。</desc>
+<rect width="1200" height="400" rx="22" fill="#fbfdfb" stroke="#dce5e3"/>
+<g font-family="Inter,Arial,'Microsoft YaHei',sans-serif">
+<text x="600" y="32" text-anchor="middle" font-size="15" fill="#536b75">命中 = 可能重复；未命中 = 一定没有插入过（无 false negative）</text>
+<rect x="40" y="118" width="204" height="132" rx="14" fill="#e8f0f7" stroke="#91abc0"/>
+<text x="142" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#284b61">新文档 d</text>
+<text x="142" y="178" text-anchor="middle" font-size="13" fill="#304c5d">计算 k 个哈希位置</text>
+<text x="142" y="204" text-anchor="middle" font-size="13" fill="#304c5d">key 定义需版本化</text>
+<text x="142" y="232" text-anchor="middle" font-size="12" fill="#536b75">整篇 / 段落 / n-gram</text>
+<g stroke="#6d8790" stroke-width="2.5" fill="none"><path d="M248 184 H288"/></g><g fill="#6d8790"><path d="M281 177 L297 184 L281 191Z"/></g>
+<text x="300" y="112" font-size="13" font-weight="700" fill="#284b61">bit array：m 位，被先前插入的文档逐位置位</text>
+<g stroke="#c3d0cb" fill="#ffffff"><rect x="300" y="126" width="26" height="26" rx="4"/><rect x="332" y="126" width="26" height="26" rx="4"/><rect x="364" y="126" width="26" height="26" rx="4"/><rect x="396" y="126" width="26" height="26" rx="4"/><rect x="428" y="126" width="26" height="26" rx="4"/><rect x="460" y="126" width="26" height="26" rx="4"/><rect x="492" y="126" width="26" height="26" rx="4"/><rect x="524" y="126" width="26" height="26" rx="4"/><rect x="556" y="126" width="26" height="26" rx="4"/><rect x="588" y="126" width="26" height="26" rx="4"/><rect x="620" y="126" width="26" height="26" rx="4"/><rect x="652" y="126" width="26" height="26" rx="4"/><rect x="684" y="126" width="26" height="26" rx="4"/><rect x="716" y="126" width="26" height="26" rx="4"/><rect x="748" y="126" width="26" height="26" rx="4"/><rect x="780" y="126" width="26" height="26" rx="4"/><rect x="812" y="126" width="26" height="26" rx="4"/><rect x="844" y="126" width="26" height="26" rx="4"/><rect x="876" y="126" width="26" height="26" rx="4"/><rect x="908" y="126" width="26" height="26" rx="4"/></g>
+<g fill="#176d6b" stroke="#176d6b"><rect x="364" y="126" width="26" height="26" rx="4"/><rect x="460" y="126" width="26" height="26" rx="4"/><rect x="492" y="126" width="26" height="26" rx="4"/><rect x="588" y="126" width="26" height="26" rx="4"/><rect x="716" y="126" width="26" height="26" rx="4"/><rect x="748" y="126" width="26" height="26" rx="4"/><rect x="844" y="126" width="26" height="26" rx="4"/></g>
+<g stroke="#a34d35" stroke-width="3" fill="none"><rect x="452" y="118" width="42" height="42" rx="7"/><rect x="708" y="118" width="42" height="42" rx="7"/></g>
+<path d="M462 92 V114" stroke="#a34d35" stroke-width="2.5" fill="none"/><text x="470" y="84" font-size="12" fill="#a34d35">d 的两个位置已被别的文档置位</text>
+<text x="300" y="188" font-size="12" fill="#536b75">置位比例越高，误报概率越大（同一 m 下插入条目越多越饱和）</text>
+<rect x="960" y="118" width="200" height="132" rx="14" fill="#fff4df" stroke="#dfbf7d"/>
+<text x="1060" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#93641c">判定</text>
+<text x="1060" y="172" text-anchor="middle" font-size="12" fill="#76551d">位全为 1 → 可能是重复</text>
+<text x="1060" y="196" text-anchor="middle" font-size="12" fill="#76551d">有 0 → 一定没插入过</text>
+<text x="1060" y="226" text-anchor="middle" font-size="12" fill="#93641c">不证明语义等价</text>
+<rect x="40" y="276" width="1120" height="100" rx="14" fill="#f0f7f4" stroke="#d8e8e3"/>
+<text x="60" y="306" font-size="13" font-weight="700" fill="#29484a">工程含义</text>
+<text x="60" y="332" font-size="13" fill="#29484a">误报只会多删、不会漏删：代价是可恢复的数据损失，因此需要记录预计文档数、目标误报率、key 定义与 Bloom filter 文件版本。</text>
+<text x="60" y="358" font-size="13" fill="#29484a">误删成本高时加精确二次校验或人工抽样；不同 key 粒度（整篇、段落、n-gram）得到的不是同一个去重结论。</text>
+</g>
+</svg>
