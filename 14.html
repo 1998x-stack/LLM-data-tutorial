@@ -25,7 +25,10 @@
 <tr><td>RegMix</td><td>训练多个小模型覆盖不同混合配方，再回归预测未试验配方</td><td>proxy 结果能否迁移到目标规模是关键假设</td></tr>
 <tr><td>RegMix-D</td><td>利用 proxy 训练过程中的 loss trajectories 预测分阶段的动态配比</td><td>支持离线计划和在线调整；需要监控动态调度稳定性</td></tr>
 </tbody></table></div>
-<h3>DoReMi：不是“质量最高的域就给最大权重”</h3><p>DoReMi 用 group distributionally robust optimization 学习域权重，而不是手工把 Wikipedia 或书籍一律上采样。论文报告在 The Pile 实验中，280M proxy 得到的权重用于 8B 模型；相对默认权重，平均 few-shot accuracy 提高 6.5 个百分点，并以 2.6 倍更少的训练步数达到 baseline accuracy。这些结果属于论文的实验设置。</p>
+<h3>DoReMi：不是“质量最高的域就给最大权重”</h3>
+<figure class="diagram"><img src="assets/diagrams/ch14-proxy-weights.svg" alt="proxy 模型与 group DRO 的权重学习回路，以及向目标模型训练的迁移"><figcaption>图 2 · 这类方法的分工：proxy 阶段的任务不是产出最终模型，而是产出“域权重”这一个较少的参数；目标阶段才是真正消耗 token budget 的训练。图下的警告带是工程约束，不是某篇论文的结论。</figcaption></figure>
+<p>图中“用更新后的 w 重新采样”这一步是方法间的关键区别：DoReMi 与 RegMix 先在 proxy 上把权重或混合配方定下来，再用于目标训练；RegMix-D 进一步利用 proxy 的 loss 轨迹给出分阶段计划。<a href="27.html">第 27 章</a>讨论的在线方法（ODM、AC-ODM）则在整个训练过程中持续更新。分清一个方法属于哪一类，再讨论它的报告效果。</p>
+<p>DoReMi 用 group distributionally robust optimization 学习域权重，而不是手工把 Wikipedia 或书籍一律上采样。论文报告在 The Pile 实验中，280M proxy 得到的权重用于 8B 模型；相对默认权重，平均 few-shot accuracy 提高 6.5 个百分点，并以 2.6 倍更少的训练步数达到 baseline accuracy。这些结果属于论文的实验设置。</p>
 <h3>RegMix 与 2026 年 RegMix-D</h3><p>RegMix 将混合比例搜索写成回归问题。ICLR 2025 论文报告训练 512 个 1M 参数 proxy，每个使用 1B tokens，再用预测的混合比例训练 1B 参数、25B token 的目标模型。2026 年 11 月发表的 RegMix-D 进一步使用 proxy 的完整 loss trajectory，生成离线或在线的阶段性混合计划；其论文在 The Pile 的 1B / 25B-token 设置和 7B / 100B-token 迁移实验中报告结果。它是最新研究方向，不意味着所有训练都必须动态混合。</p>
 </section>
 <section id="implementation"><h2>工程实现：先算权重，再抽样，再核算真实 token</h2><pre><code>import numpy as np

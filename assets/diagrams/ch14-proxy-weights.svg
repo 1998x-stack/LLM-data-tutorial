@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t14pw d14pw">
+<title id="t14pw">Proxy 阶段学习域权重再迁移到目标模型的流程</title>
+<desc id="d14pw">左侧 proxy 小模型按当前域权重采样并计算各域 loss；中间由 group DRO 更新域权重并回灌 proxy 采样，循环收敛后导出域权重，右侧目标模型按该权重重采样训练并进入评测；底部说明 proxy 到 target 的迁移只是假设。</desc>
+<rect width="1200" height="420" rx="22" fill="#fbfdfb" stroke="#dce5e3"/>
+<g font-family="Inter,Arial,'Microsoft YaHei',sans-serif">
+<text x="600" y="32" text-anchor="middle" font-size="15" fill="#536b75">先在 proxy 上把“域权重”当参数学出来，再用它训练目标模型</text>
+<rect x="38" y="112" width="220" height="128" rx="14" fill="#e8f0f7" stroke="#91abc0"/>
+<text x="148" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#284b61">PROXY 小模型</text>
+<text x="148" y="174" text-anchor="middle" font-size="13" fill="#304c5d">按当前 w 采样各域</text>
+<text x="148" y="198" text-anchor="middle" font-size="13" fill="#304c5d">记录每域 loss</text>
+<text x="148" y="224" text-anchor="middle" font-size="12" fill="#536b75">token 预算受限</text>
+<rect x="316" y="112" width="210" height="128" rx="14" fill="#f0eef9" stroke="#b0a7d3"/>
+<text x="421" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#665b9a">GROUP DRO</text>
+<text x="421" y="174" text-anchor="middle" font-size="13" fill="#514780">抬高 excess loss</text>
+<text x="421" y="198" text-anchor="middle" font-size="13" fill="#514780">最差的域权重</text>
+<text x="421" y="224" text-anchor="middle" font-size="12" fill="#536b75">不直接看平均分</text>
+<rect x="584" y="112" width="196" height="128" rx="14" fill="#e4f3f1" stroke="#86bdb5"/>
+<text x="682" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#176d6b">域权重 w*</text>
+<text x="682" y="174" text-anchor="middle" font-size="13" fill="#176d6b">每个域一个标量</text>
+<text x="682" y="198" text-anchor="middle" font-size="13" fill="#176d6b">记录收敛时的值</text>
+<text x="682" y="224" text-anchor="middle" font-size="12" fill="#536b75">配置需版本化</text>
+<rect x="840" y="112" width="200" height="128" rx="14" fill="#fff4df" stroke="#dfbf7d"/>
+<text x="940" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#93641c">目标模型训练</text>
+<text x="940" y="174" text-anchor="middle" font-size="13" fill="#76551d">按 w* 重采样</text>
+<text x="940" y="198" text-anchor="middle" font-size="13" fill="#76551d">统计真实 token 份额</text>
+<text x="940" y="224" text-anchor="middle" font-size="12" fill="#536b75">与配置值核对</text>
+<g stroke="#6d8790" stroke-width="2.5" fill="none"><path d="M258 176 H304"/><path d="M526 176 H572"/><path d="M780 176 H828"/></g>
+<g fill="#6d8790"><path d="M297 169 L313 176 L297 183Z"/><path d="M565 169 L581 176 L565 183Z"/><path d="M821 169 L837 176 L821 183Z"/></g>
+<path d="M421 112 V70 H148 V104" fill="none" stroke="#665b9a" stroke-width="2.5"/>
+<path d="M148 111 L141 95 L155 95Z" fill="#665b9a"/>
+<text x="284" y="58" text-anchor="middle" font-size="12" fill="#665b9a">用更新后的 w 重新采样，循环到权重稳定</text>
+<rect x="38" y="272" width="1124" height="118" rx="14" fill="#fff0e9" stroke="#dfab97"/>
+<text x="60" y="304" font-size="13" font-weight="700" fill="#a34d35">迁移是假设，不是保证</text>
+<text x="60" y="332" font-size="13" fill="#713e2e">proxy 的域划分、tokenizer、token 预算和评测集都会改变最优的 w*；目标规模上的最优混合需要在目标规模上复核。</text>
+<text x="60" y="358" font-size="13" fill="#713e2e">上线时同时保存：proxy 配置、w* 版本、重采样后的真实域 token 份额、以及目标模型的评测协议。</text>
+</g>
+</svg>
