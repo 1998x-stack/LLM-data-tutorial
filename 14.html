@@ -18,7 +18,7 @@
 <section id="exercise"><h2>交互实验：50% 文档不等于 50% Tokens</h2><p>用两个合成来源做计算：A 平均每篇 100 tokens，B 平均每篇 1,000 tokens。调整 A 的文档抽样概率，再指定目标 token 份额，观察需要怎样反推抽样概率。</p>
 <div class="demo-panel"><label class="range-label" for="doc-share"><span>A 来源的文档抽样概率</span><strong id="doc-share-value">50%</strong></label><input id="doc-share" type="range" min="0" max="100" step="1" value="50" aria-label="A 来源文档抽样概率"><div id="doc-share-result" class="interactive-output" aria-live="polite">正在计算…</div><label class="range-label" for="token-target"><span>A 来源的目标 Token 份额</span><strong id="token-target-value">50%</strong></label><input id="token-target" type="range" min="1" max="99" step="1" value="50" aria-label="A 来源目标 token 份额"><div id="token-target-result" class="interactive-output" aria-live="polite">正在计算…</div></div>
 </section>
-<section id="strategies"><h2>从手工配比到算法搜索</h2><div class="table-wrap"><table><thead><tr><th>方法</th><th>核心思路</th><th>需要注意</th></tr></thead><tbody>
+<section id="strategies"><h2>从手工配比到算法搜索</h2><div class="table-wrap"><table aria-label="从手工配比到算法搜索"><thead><tr><th scope="col">方法</th><th scope="col">核心思路</th><th scope="col">需要注意</th></tr></thead><tbody>
 <tr><td>固定启发式</td><td>根据数据质量、领域目标和预算设定静态权重</td><td>是必要 baseline；比例必须在 token 口径下核验</td></tr>
 <tr><td>DoReMi</td><td>在小型 proxy 上使用 Group DRO 学习 domain weights，再重采样训练大模型</td><td>论文报告 280M proxy → 8B 目标模型；结果受数据域和评测协议约束</td></tr>
 <tr><td>Data Mixing Laws</td><td>用小规模混合实验拟合性能随混合比例变化的函数</td><td>模型、token budget 和域间交互变化时要重新校准</td></tr>

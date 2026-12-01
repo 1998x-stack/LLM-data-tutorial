@@ -7,7 +7,7 @@
 <div class="lead-note"><strong>本章问题</strong><p>一份 10 TB 的语料，为什么不能简单地“压缩成一个大文件”就结束？训练语料既要长期保存，也要被不同计算框架反复扫描、过滤、采样、去重和打包。存储架构必须同时回答：数据如何布局、如何被跳读、如何演进 schema、如何形成一致快照，以及失败时如何识别完整输出。</p></div>
 <section id="layers"><h2>先把“存储”拆成五层</h2><p>同一份文本在生命周期中会经历不同形态。把原始抓取档案、标准化文档、训练样本和 tokenizer 后的 token block 混在同一个目录，短期看起来方便，长期会让重算、审计和权限管理变得困难。</p>
 <figure class="diagram"><img src="assets/diagrams/ch16-storage-layers.svg" alt="从不可变原始 WARC 到规范化 Parquet、质量筛选快照、训练 shards 和 tokenized blocks 的五层存储体系"><figcaption>图 1 · 每一层都应有明确的数据契约、版本和保留策略；上层派生物不能取代原始证据。</figcaption></figure>
-<div class="table-wrap"><table><thead><tr><th>层</th><th>典型内容</th><th>主要访问模式</th><th>推荐约束</th></tr></thead><tbody>
+<div class="table-wrap"><table aria-label="先把“存储”拆成五层"><thead><tr><th scope="col">层</th><th scope="col">典型内容</th><th scope="col">主要访问模式</th><th scope="col">推荐约束</th></tr></thead><tbody>
 <tr><td>Raw / Archive</td><td>WARC、原始文件、来源清单</td><td>按需回溯、顺序读取</td><td>不可变、来源与许可元数据同行保存</td></tr>
 <tr><td>Normalized Lake</td><td>抽取文本、语言、URL、质量特征</td><td>列投影、谓词过滤、分布式扫描</td><td>Parquet 等列式格式、显式 schema</td></tr>
 <tr><td>Curated Snapshot</td><td>去重、过滤、混合后的数据集视图</td><td>按 snapshot 读取、增量比较</td><td>manifest / table snapshot 标识精确文件集合</td></tr>
@@ -24,7 +24,7 @@
 <section id="lake"><h2>对象存储与表格式：文件存在，不代表数据集快照存在</h2><p>对象存储中的一组 Parquet 文件只是物理对象集合。若作业在写到一半时失败，读者如何知道哪些 shard 属于一次完整的数据发布？如果一个查询扫描到新旧两批文件混合的目录，结果可能既不可复现，也无法审计。</p><p>表格式（例如 Apache Iceberg）在数据文件之上增加 metadata、manifest 和 snapshot。writer 先写数据文件，再通过提交新的 table metadata 把文件集合发布为一个新 snapshot。读者固定在某个 snapshot ID 上读取，不会因为后来有新提交就悄悄改变自己的文件集合。Iceberg 的提交与并发控制依赖 catalog / metadata commit 协议；不要把对象存储的强一致性等同于任意多文件事务。</p>
 <div class="step-list"><div><span>01</span><div><h3>写不可变数据文件</h3><p>每个 shard 使用唯一对象 key，完成后校验 schema、行数、字节数与 checksum。</p></div></div><div><span>02</span><div><h3>生成 manifest</h3><p>列出文件路径、分区值、统计信息和所属 schema / partition spec。</p></div></div><div><span>03</span><div><h3>提交 snapshot</h3><p>用表格式的并发提交机制发布新的文件集合；失败的未引用对象由清理策略处理。</p></div></div><div><span>04</span><div><h3>保留与过期</h3><p>明确 snapshot retention、回滚窗口和孤儿文件清理；过期 snapshot 后才可能安全回收旧文件。</p></div></div></div>
 </section>
-<section id="format"><h2>Parquet、Arrow、JSONL：按工作负载选择</h2><div class="table-wrap"><table><thead><tr><th>格式</th><th>强项</th><th>代价 / 风险</th><th>适合场景</th></tr></thead><tbody>
+<section id="format"><h2>Parquet、Arrow、JSONL：按工作负载选择</h2><div class="table-wrap"><table aria-label="Parquet、Arrow、JSONL：按工作负载选择"><thead><tr><th scope="col">格式</th><th scope="col">强项</th><th scope="col">代价 / 风险</th><th scope="col">适合场景</th></tr></thead><tbody>
 <tr><td>JSONL</td><td>可读、逐行追加、schema 灵活</td><td>重复字段名、解析开销、列投影弱</td><td>日志交换、调试、小规模中间结果</td></tr>
 <tr><td>Parquet</td><td>列式、压缩和编码、成熟生态</td><td>小文件与过多 row group 会增加 metadata / 调度开销</td><td>长期存储、批量 ETL、分析扫描</td></tr>
 <tr><td>Arrow IPC</td><td>与 Arrow 内存布局一致、适合进程间传输</td><td>通常不以最小归档体积为目标</td><td>分析进程、跨语言交换、memory-map 工作流</td></tr>

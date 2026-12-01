@@ -84,8 +84,8 @@ if result is not None:
 <section id="evaluation">
   <h2>建立自己的抽取评估集</h2>
   <p>从真实 crawl 中按网站类型分层抽样，至少覆盖新闻、博客、论坛、文档、商品页、百科、代码托管页面和多语言网页。为每页标注主要正文范围，并记录标题、作者、日期、代码块、表格、列表、评论是否应保留。</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>维度</th><th>测量方式</th><th>诊断的问题</th></tr></thead>
+  <div class="table-wrap"><table aria-label="建立自己的抽取评估集">
+    <thead><tr><th scope="col">维度</th><th scope="col">测量方式</th><th scope="col">诊断的问题</th></tr></thead>
     <tbody>
       <tr><td>正文精确率 / 召回率</td><td>对比人工标注片段</td><td>模板混入多少？真实正文漏掉多少？</td></tr>
       <tr><td>结构保真</td><td>标题、列表、代码、表格分别统计</td><td>文本是否被压平成不可读片段？</td></tr>

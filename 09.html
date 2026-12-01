@@ -34,7 +34,7 @@
 <h2>“重复”至少有四种粒度</h2>
 <p>去重粒度决定系统把什么当成一个可删除单元。粒度越细，越能去掉模板和片段；但也越容易把合法的共同知识、引用和标准文本当成重复。粒度越粗，语义边界更完整，却可能漏掉局部重复。</p>
 <figure class="diagram"><img src="assets/diagrams/ch09-granularity.svg" alt="从行级、段落级、文档级到跨 Crawl 快照级的四种去重粒度"><figcaption>图 1 · 四种粒度的删除对象不同：重复行不等于重复文档，重复文档也不等于应当跨时间删除的内容。</figcaption></figure>
-<div class="table-wrap"><table><thead><tr><th>粒度</th><th>典型方法</th><th>适合发现</th><th>主要风险</th></tr></thead><tbody>
+<div class="table-wrap"><table aria-label="“重复”至少有四种粒度"><thead><tr><th scope="col">粒度</th><th scope="col">典型方法</th><th scope="col">适合发现</th><th scope="col">主要风险</th></tr></thead><tbody>
 <tr><td>行 / 句子 / n-gram</td><td>精确字符串、suffix array、n-gram 哈希</td><td>导航、页脚、重复句、长片段</td><td>通用短句、引用、法律声明被误删</td></tr>
 <tr><td>段落</td><td>规范化后 SHA-1 / SHA-256</td><td>跨网页复用的段落、模板块</td><td>同一段落可能在不同上下文中承担不同作用</td></tr>
 <tr><td>整篇文档</td><td>精确哈希、MinHash、LSH</td><td>镜像、转载、近重复页面</td><td>长文档只共享一小部分时不应整体删除</td></tr>

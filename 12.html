@@ -18,7 +18,7 @@
 <p>推荐将每个标注任务拆成六个可版本化对象：<strong>构念定义、评分 Rubric、样本抽样策略、Prompt 模板、裁判模型配置、人工裁决规则</strong>。任何一个对象发生变化，都应提升标注版本，而不是把新旧标签混在同一列里。</p>
 </section>
 <section id="rubric"><h2>先写 Rubric：让评分锚点可操作</h2><p>以教育价值为例，评分应关注文本是否真正解释了概念、提供步骤或推理、组织知识关系，以及读者能否据此学习。不要把“文风正式”“篇幅长”“来源有名”偷偷混进教育价值的定义。</p>
-<div class="table-wrap"><table><thead><tr><th>分数</th><th>操作性锚点</th><th>标注者需要寻找的证据</th></tr></thead><tbody><tr><td>0</td><td>没有可学习内容</td><td>广告、导航、关键词堆砌、空页面</td></tr><tr><td>1</td><td>极少信息，缺少解释</td><td>孤立事实、重复句、无上下文列表</td></tr><tr><td>2</td><td>提供基础信息，但教学结构弱</td><td>定义或步骤不完整、关键假设缺失</td></tr><tr><td>3</td><td>能帮助读者理解一个明确主题</td><td>解释、例子、结构或推理至少形成闭环</td></tr><tr><td>4</td><td>系统、准确且有较强教学价值</td><td>概念关系、步骤、边界条件和例子充分</td></tr><tr><td>5</td><td>高度完整，可作为深入学习材料</td><td>严谨推导、可复现方法、例外与延伸</td></tr></tbody></table></div>
+<div class="table-wrap"><table aria-label="先写 Rubric：让评分锚点可操作"><thead><tr><th scope="col">分数</th><th scope="col">操作性锚点</th><th scope="col">标注者需要寻找的证据</th></tr></thead><tbody><tr><td>0</td><td>没有可学习内容</td><td>广告、导航、关键词堆砌、空页面</td></tr><tr><td>1</td><td>极少信息，缺少解释</td><td>孤立事实、重复句、无上下文列表</td></tr><tr><td>2</td><td>提供基础信息，但教学结构弱</td><td>定义或步骤不完整、关键假设缺失</td></tr><tr><td>3</td><td>能帮助读者理解一个明确主题</td><td>解释、例子、结构或推理至少形成闭环</td></tr><tr><td>4</td><td>系统、准确且有较强教学价值</td><td>概念关系、步骤、边界条件和例子充分</td></tr><tr><td>5</td><td>高度完整，可作为深入学习材料</td><td>严谨推导、可复现方法、例外与延伸</td></tr></tbody></table></div>
 <p>锚点应由领域专家和目标用户共同校准。FineWeb-Edu 的评分聚焦基础教育知识；如果任务转为研究生论文、医学知识或代码教程，应重新定义 Rubric，而不是沿用原量表。</p>
 </section>
 <section id="prompt"><h2>Prompt：把输入、判定依据和输出契约分开</h2><pre><code>SYSTEM:

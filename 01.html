@@ -57,8 +57,8 @@
 <section id="pipeline-contract">
   <h2>每一步都应该有数据契约</h2>
   <p>如果一个文档被过滤掉，工程师应该能回答：它来自哪个 crawl？原始 URL 是什么？哪条规则命中了？规则版本是什么？它是否属于一个重复簇？如果答案只能是“某个脚本删掉了”，流水线就不可审计。</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>字段</th><th>建议含义</th><th>为什么保留</th></tr></thead>
+  <div class="table-wrap"><table aria-label="每一步都应该有数据契约">
+    <thead><tr><th scope="col">字段</th><th scope="col">建议含义</th><th scope="col">为什么保留</th></tr></thead>
     <tbody>
       <tr><td><code>doc_id</code></td><td>稳定文档标识</td><td>跨步骤关联，不依赖当前文件顺序</td></tr>
       <tr><td><code>source</code> / <code>crawl_id</code></td><td>来源与快照</td><td>追踪来源偏差、版本与时间</td></tr>

@@ -39,7 +39,7 @@
 <section id="semantics">
 <h2>先尊重 URI 的语义，再谈规范化</h2>
 <p><a href="https://www.rfc-editor.org/rfc/rfc3986">RFC 3986 §6.2</a> 区分了 URI 的语法规范化与方案特定规范化。通用语法下，scheme 和 host 不区分大小写；path 与 query 默认按大小写敏感处理。把整条 URL 全部转成小写，可能把两个不同资源错误地合并。</p>
-<div class="table-wrap"><table><thead><tr><th>组件</th><th>安全的通用处理</th><th>需要谨慎的处理</th></tr></thead><tbody>
+<div class="table-wrap"><table aria-label="先尊重 URI 的语义，再谈规范化"><thead><tr><th scope="col">组件</th><th scope="col">安全的通用处理</th><th scope="col">需要谨慎的处理</th></tr></thead><tbody>
 <tr><td>scheme / host</td><td>转小写；移除对应方案的默认端口</td><td>不要把不同子域无条件合并</td></tr>
 <tr><td>fragment（# 后）</td><td>HTTP 请求不携带 fragment，可在请求资源键中移除</td><td>页面内锚点对浏览器导航仍有意义</td></tr>
 <tr><td>path</td><td>按 RFC 规则处理 percent-encoding 与 dot-segment</td><td>不要统一小写；尾部斜杠是否等价取决于站点</td></tr>

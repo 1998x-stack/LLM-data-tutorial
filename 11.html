@@ -29,7 +29,7 @@
 </section>
 <section id="metrics"><h2>如何读懂模型卡：82% F1 不等于分数完全准确</h2>
 <p>FineWeb-Edu 模型卡报告：把回归输出按 3 分阈值转成二分类后，F1 为 82%。但同一模型卡的留出集报告包含 46,867 条样本、整体 accuracy 约 0.71；分数 3 这一阈值边界类的 F1 约 0.53，分数 5 类的 F1 约 0.02。不同指标回答不同问题，不能只摘一个总体 F1 就宣称“分数预测准确”。</p>
-<div class="table-wrap"><table><thead><tr><th>指标 / 事实</th><th>公开记录</th><th>正确解释</th></tr></thead><tbody><tr><td>Teacher annotations</td><td>500k 样本，0–5 分</td><td>数据集说明中的标注规模</td></tr><tr><td>Student training</td><td>450k 训练样本</td><td>模型卡训练集规模，不与标注池混为一谈</td></tr><tr><td>Binary F1</td><td>82%，阈值 3</td><td>把回归分数切成 keep / drop 后的指标</td></tr><tr><td>Hold-out accuracy</td><td>约 0.71</td><td>不能替代分数级误差与分层评估</td></tr><tr><td>Class 3 F1</td><td>约 0.53</td><td>阈值边界附近是高风险区域</td></tr></tbody></table></div>
+<div class="table-wrap"><table aria-label="如何读懂模型卡：82% F1 不等于分数完全准确"><thead><tr><th scope="col">指标 / 事实</th><th scope="col">公开记录</th><th scope="col">正确解释</th></tr></thead><tbody><tr><td>Teacher annotations</td><td>500k 样本，0–5 分</td><td>数据集说明中的标注规模</td></tr><tr><td>Student training</td><td>450k 训练样本</td><td>模型卡训练集规模，不与标注池混为一谈</td></tr><tr><td>Binary F1</td><td>82%，阈值 3</td><td>把回归分数切成 keep / drop 后的指标</td></tr><tr><td>Hold-out accuracy</td><td>约 0.71</td><td>不能替代分数级误差与分层评估</td></tr><tr><td>Class 3 F1</td><td>约 0.53</td><td>阈值边界附近是高风险区域</td></tr></tbody></table></div>
 <p>数据集说明还报告：阈值 3 在其消融中总体表现较好；阈值更高会提升部分知识与推理密集型基准，却明显损害 HellaSwag 和 PIQA。阈值 3 版本保留约 1.3T tokens，阈值 2 版本保留约 5.4T tokens。它们是论文/数据集特定的实验结果，不是任何项目都应采用的默认阈值。</p>
 </section>
 <section id="implementation"><h2>推理代码：保留连续分数与离散决策两份信息</h2>

@@ -41,8 +41,8 @@
     <img src="assets/diagrams/ch02-records.svg" alt="WARC 保存原始抓取记录，WAT 保存结构化元数据与链接信息，WET 保存从网页抽取的纯文本">
     <figcaption>图 1 · WARC 保留抓取记录；WAT 是围绕记录生成的结构化元数据；WET 是纯文本记录。WET 并不等同于经过高精度正文识别的文章正文。</figcaption>
   </figure>
-  <div class="table-wrap"><table>
-    <thead><tr><th>格式</th><th>主要内容</th><th>适合任务</th><th>容易误解的地方</th></tr></thead>
+  <div class="table-wrap"><table aria-label="WARC、WAT、WET：三种视角，不是三种“质量等级”">
+    <thead><tr><th scope="col">格式</th><th scope="col">主要内容</th><th scope="col">适合任务</th><th scope="col">容易误解的地方</th></tr></thead>
     <tbody>
       <tr><td><strong>WARC</strong></td><td>原始抓取归档，包含 response、request、metadata 等记录</td><td>重新解析 HTML、检查响应头、进行定制正文抽取</td><td>不是“一个文件等于一个网页”；一个归档文件包含大量记录</td></tr>
       <tr><td><strong>WAT</strong></td><td>从 WARC 记录派生的 JSON 元数据，如 HTTP 头、HTML 元信息和链接</td><td>元数据分析、链接分析、快速筛选</td><td>它不是完整 HTML，也不是正文文本</td></tr>

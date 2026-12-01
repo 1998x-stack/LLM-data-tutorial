@@ -7,7 +7,7 @@
 <div class="lead-note"><strong>本章问题</strong><p>“我们过滤后留下了 30% 的文档，质量提升了。”这句话究竟说明了什么？保留率不是质量，分类器分数不是质量真值，困惑度也不是所有能力的代理。训练语料的质量必须围绕目标能力建立多层证据，而不是压成一个神秘的总分。</p></div>
 <section id="dimensions"><h2>质量不是单指标：先定义你要保护什么</h2><p>数据质量是相对于训练目标的适用性（fitness for purpose）。一份数据可能语言流畅，却高度重复；可能知识密度高，却覆盖不了低资源语言；可能格式干净，却包含隐私或许可风险。因此，质量评估至少要把下列维度拆开：</p>
 <figure class="diagram"><img src="assets/diagrams/ch18-quality-dimensions.svg" alt="训练语料质量由内容可靠性、覆盖多样性、结构完整性、来源治理、安全合规和下游效用等维度组成"><figcaption>图 1 · 这些维度之间存在 trade-off；不要把不同风险未经论证地加权成单一分数。</figcaption></figure>
-<div class="table-wrap"><table><thead><tr><th>维度</th><th>可观测指标 / 审计问题</th><th>容易误读的代理</th></tr></thead><tbody>
+<div class="table-wrap"><table aria-label="质量不是单指标：先定义你要保护什么"><thead><tr><th scope="col">维度</th><th scope="col">可观测指标 / 审计问题</th><th scope="col">容易误读的代理</th></tr></thead><tbody>
 <tr><td>内容可靠性</td><td>抽样事实核验、噪声比例、可读性、来源可信度</td><td>低 PPL 不等于事实正确</td></tr><tr><td>覆盖与多样性</td><td>语言 / 领域 / 时间 / 文体覆盖、来源集中度、长尾召回</td><td>unique domain 数不代表语义多样性</td></tr><tr><td>结构完整性</td><td>schema 通过率、空字段率、编码错误、截断与损坏率</td><td>JSON 可解析不等于正文质量好</td></tr><tr><td>冗余与污染</td><td>精确 / 近似重复率、训练评测重叠、重复曝光次数</td><td>重复率低不等于训练价值高</td></tr><tr><td>安全与治理</td><td>PII、危险内容、许可、来源与删除请求可追踪性</td><td>公开可访问不等于可自由再分发</td></tr><tr><td>下游效用</td><td>受控预训练、多个能力切片、消融与成本对比</td><td>单个 benchmark 高分不等于全面提升</td></tr>
 </tbody></table></div>
 </section>

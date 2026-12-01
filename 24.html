@@ -9,7 +9,7 @@
 <pre><code>python -m pip install "dolma==1.2.1"
 dolma --help
 dolma list</code></pre>
-<div class="table-wrap"><table><thead><tr><th>命令</th><th>职责</th><th>产物 / 注意事项</th></tr></thead><tbody>
+<div class="table-wrap"><table aria-label="Dolma Toolkit：v1.2.1 的命令边界"><thead><tr><th scope="col">命令</th><th scope="col">职责</th><th scope="col">产物 / 注意事项</th></tr></thead><tbody>
 <tr><td><code>tag</code></td><td>运行语言、长度、PII、质量等 tagger</td><td>写出文档或文本 span 的 attributes；tagger 输出是信号，不自动等于最终 keep/drop 决策。</td></tr>
 <tr><td><code>dedupe</code></td><td>按文档键或段落标记重复</td><td>使用 Bloom filter；存在 false positives，需要记录参数和误报权衡。</td></tr>
 <tr><td><code>mix</code></td><td>合并 streams、应用 include/exclude 条件和 span 替换</td><td>输出新的文档集合；必须保存配置文件和输入版本。</td></tr>

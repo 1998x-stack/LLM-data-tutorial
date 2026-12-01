@@ -41,8 +41,8 @@
 <section id="c4">
   <h2>C4：把“网页噪声”写成明确条件</h2>
   <p>T5 论文介绍的 C4 基于 2019 年 Common Crawl 数据构建。其公开描述包括：保留以终止标点结尾的行、丢弃过短页面和过短行、移除包含 <code>lorem ipsum</code>、花括号、特定不当词表或 JavaScript 提示的页面/行，并使用英语语言识别；此外还进行三句窗口级去重。</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>规则族</th><th>目标噪声</th><th>潜在误伤</th></tr></thead>
+  <div class="table-wrap"><table aria-label="C4：把“网页噪声”写成明确条件">
+    <thead><tr><th scope="col">规则族</th><th scope="col">目标噪声</th><th scope="col">潜在误伤</th></tr></thead>
     <tbody>
       <tr><td>句子终止标点</td><td>菜单片段、断裂文本和无句子结构内容</td><td>标题、列表、代码、某些语言的标点差异</td></tr>
       <tr><td>最小句子数 / 行词数</td><td>过短页面、稀疏片段</td><td>短问答、定义、标题、简洁代码注释</td></tr>
@@ -64,8 +64,8 @@
     <div><span>05</span><section><h3>新增三条启发式规则</h3><p>根据行标点、重复行字符比例和短行比例筛选低质量文档。</p></section></div>
   </div>
   <p>FineWeb §3.6 报告的三条自定义规则及其消融统计如下。这里的百分比是论文实验中被移除的 token 比例，不是任意数据集的默认参数：</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>统计量</th><th>过滤条件</th><th>该规则在消融中移除的 token</th></tr></thead>
+  <div class="table-wrap"><table aria-label="新增三条启发式规则">
+    <thead><tr><th scope="col">统计量</th><th scope="col">过滤条件</th><th scope="col">该规则在消融中移除的 token</th></tr></thead>
     <tbody>
       <tr><td>以标点结尾的行占比</td><td>不高于 0.12</td><td>10.14%</td></tr>
       <tr><td>重复行字符占比</td><td>不低于 0.10</td><td>12.47%</td></tr>

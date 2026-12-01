@@ -54,7 +54,7 @@
 <section id="fineweb">
 <h2>FineWeb 的参数：不是“75% 就一定判重”</h2>
 <p>FineWeb 采用 word 5-gram、112 个 MinHash 函数，并拆成 14 个 band、每个 band 8 行。若任一 band 的 8 个 MinHash 全部相同，就将文档对视为重复候选。论文 Appendix E.1 给出的候选命中概率如下：</p>
-<div class="table-wrap"><table><thead><tr><th>真实 Jaccard 相似度 s</th><th>候选命中概率</th><th>如何理解</th></tr></thead><tbody><tr><td>0.70</td><td>56%</td><td>仍有较多相似对会漏过候选阶段</td></tr><tr><td>0.75</td><td>77%</td><td>不是确定性阈值，只是目标附近的概率区间</td></tr><tr><td>0.80</td><td>92%</td><td>大多数相似对会成为候选</td></tr><tr><td>0.85</td><td>98.8%</td><td>高相似度对几乎都会命中</td></tr></tbody></table></div>
+<div class="table-wrap"><table aria-label="FineWeb 的参数：不是“75% 就一定判重”"><thead><tr><th scope="col">真实 Jaccard 相似度 s</th><th scope="col">候选命中概率</th><th scope="col">如何理解</th></tr></thead><tbody><tr><td>0.70</td><td>56%</td><td>仍有较多相似对会漏过候选阶段</td></tr><tr><td>0.75</td><td>77%</td><td>不是确定性阈值，只是目标附近的概率区间</td></tr><tr><td>0.80</td><td>92%</td><td>大多数相似对会成为候选</td></tr><tr><td>0.85</td><td>98.8%</td><td>高相似度对几乎都会命中</td></tr></tbody></table></div>
 <p>FineWeb 论文报告这套配置旨在以较低的计算与存储开销捕捉约 75% 及以上相似的文档，但边界附近不是硬阈值。论文明确比较了更多哈希函数的替代配置：更陡的曲线意味着更清晰的分界，也需要更多计算和签名存储。</p>
 </section>
 <section id="practice">
