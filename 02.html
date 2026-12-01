@@ -37,6 +37,7 @@
 </section>
 <section id="formats">
   <h2>WARC、WAT、WET：三种视角，不是三种“质量等级”</h2>
+  <p>同一个抓取结果可以在三种记录格式里出现，而它们回答的问题不同。如图 1 所示，三者是同一批抓取的不同切片，不是从差到好的三个等级；紧接着的表按同样顺序逐行展开三者的内容、适用任务和常见误解。</p>
   <figure class="diagram">
     <img src="assets/diagrams/ch02-records.svg" alt="WARC 保存原始抓取记录，WAT 保存结构化元数据与链接信息，WET 保存从网页抽取的纯文本">
     <figcaption>图 1 · WARC 保留抓取记录；WAT 是围绕记录生成的结构化元数据；WET 是纯文本记录。WET 并不等同于经过高精度正文识别的文章正文。</figcaption>
@@ -53,7 +54,7 @@
 </section>
 <section id="index">
   <h2>先查索引，再取字节范围</h2>
-  <p>如果目标是某个 URL，合理路径不是把几十 GB 的 WARC 文件下载到本地后再全文搜索，而是先查询 URL 索引。索引结果会提供记录所在的 WARC 文件、字节偏移量和长度等定位信息。拿到定位信息后，才对归档文件发起 HTTP Range 请求。</p>
+  <p>如果目标是某个 URL，合理路径不是把几十 GB 的 WARC 文件下载到本地后再全文搜索，而是先查询 URL 索引。索引结果会提供记录所在的 WARC 文件、字节偏移量和长度等定位信息。拿到定位信息后，才对归档文件发起 HTTP Range 请求。图 2 画的就是这条“索引一次、只取所需字节”的路径：左边的索引回答“在哪”，右边的归档文件回答“内容是什么”。</p>
   <figure class="diagram">
     <img src="assets/diagrams/ch02-index.svg" alt="先用 URL 查询 Common Crawl 索引，获得 WARC 文件名、offset 和 length，再使用 HTTP Range 下载目标记录">
     <figcaption>图 2 · URL 索引把“网页定位”转换为“归档文件中的字节区间”。实际请求前要确认索引对应的 crawl 与目标 URL 规范化规则。</figcaption>
