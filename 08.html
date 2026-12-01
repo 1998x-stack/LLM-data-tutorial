@@ -38,6 +38,7 @@
 </section>
 <section id="minhash">
 <h2>MinHash：用最小值保留集合相似度</h2>
+<p>图 1 先把一次比较拆成三步：两篇文档各自变成 shingle 集合，用同一组随机排列取最小值，重复多次得到签名。下面的概率推导算的就是“最小值恰好相等”的概率。</p>
 <figure class="diagram"><img src="assets/diagrams/ch08-minhash.svg" alt="两个文档被转换成 shingle 集合，使用相同随机哈希排列取最小值，重复多次形成签名"><figcaption>图 1 · 对同一随机排列，两个集合的最小元素相同，当且仅当并集中的最小元素落在交集内；这个事件的概率就是 Jaccard 相似度。</figcaption></figure>
 <p>想象对全集中的 shingle 做一次均匀随机排列。分别取集合 <math aria-label="集合 A"><mi>A</mi></math> 和 <math aria-label="集合 B"><mi>B</mi></math> 中排名最靠前的元素（MinHash）。两个最小值相同的条件，是并集 <math aria-label="A 并 B"><mi>A</mi><mo>∪</mo><mi>B</mi></math> 中排第一的元素同时属于交集 <math aria-label="A 交 B"><mi>A</mi><mo>∩</mo><mi>B</mi></math>。因此：</p>
 <div class="math-scroll" tabindex="0" role="region" aria-label="MinHash 相等概率公式，可横向滚动" data-math-scroll><math display="block" aria-label="MinHash 签名相等的概率等于 Jaccard 相似度"><mrow><mi>Pr</mi><mo>[</mo><mi>h</mi><mo>(</mo><mi>A</mi><mo>)</mo><mo>=</mo><mi>h</mi><mo>(</mo><mi>B</mi><mo>)</mo><mo>]</mo><mo>=</mo><mi>J</mi><mo>(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>)</mo></mrow></math></div>
@@ -45,7 +46,7 @@
 </section>
 <section id="lsh">
 <h2>LSH：把签名拆成 Band，避免所有签名两两比较</h2>
-<p>即使签名只有 112 个值，直接比较 <math aria-label="文档数 N"><mi>N</mi></math> 个文档仍然需要约 <math aria-label="比较次数等于 N 乘 N 减 1 除以 2"><mi>N</mi><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>2</mn></math> 次比较。Locality-Sensitive Hashing（LSH）将签名分成 <math aria-label="band 数 b"><mi>b</mi></math> 个 band，每个 band 有 <math aria-label="每个 band 的行数 r"><mi>r</mi></math> 行。只要任意一个 band 的 <math aria-label="每个 band 的行数 r"><mi>r</mi></math> 个值全部相同，就把文档对放入候选集合。</p>
+<p>即使签名只有 112 个值，直接比较 <math aria-label="文档数 N"><mi>N</mi></math> 个文档仍然需要约 <math aria-label="比较次数等于 N 乘 N 减 1 除以 2"><mi>N</mi><mo>(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>/</mo><mn>2</mn></math> 次比较。图 2 就是用来绕开这二次方代价的分工：band 只产出候选对，最终判定留给后面的精确复核。Locality-Sensitive Hashing（LSH）将签名分成 <math aria-label="band 数 b"><mi>b</mi></math> 个 band，每个 band 有 <math aria-label="每个 band 的行数 r"><mi>r</mi></math> 行。只要任意一个 band 的 <math aria-label="每个 band 的行数 r"><mi>r</mi></math> 个值全部相同，就把文档对放入候选集合。</p>
 <figure class="diagram"><img src="assets/diagrams/ch08-lsh-bands.svg" alt="一条 MinHash 签名被切分为多个 band，每个 band 内所有行相等才触发候选匹配，任一 band 命中即可进入候选集合"><figcaption>图 2 · LSH 不是最终的“相似度判决器”，而是候选生成器；候选对仍可用精确 Jaccard 或更强规则复核。</figcaption></figure>
 <p>如果真实 Jaccard 相似度为 <math aria-label="真实相似度 s"><mi>s</mi></math>，一个 band 全部相等的概率为 <math aria-label="s 的 r 次方"><msup><mi>s</mi><mi>r</mi></msup></math>；一个 band 不命中的概率为 <math aria-label="一减 s 的 r 次方"><mn>1</mn><mo>−</mo><msup><mi>s</mi><mi>r</mi></msup></math>。假设各 band 独立，则至少一个 band 命中的概率为：</p>
 <div class="math-scroll" tabindex="0" role="region" aria-label="LSH 候选概率公式，可横向滚动" data-math-scroll><math display="block" aria-label="LSH 候选概率等于一减去一减 s 的 r 次方的 b 次方"><mrow><mi>P</mi><mo>(</mo><mtext>candidate</mtext><mo>|</mo><mi>s</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msup><mi>s</mi><mi>r</mi></msup><mo>)</mo></mrow><mi>b</mi></msup></mrow></math></div>
