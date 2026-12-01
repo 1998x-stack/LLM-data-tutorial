@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t4tl d4tl">
+<title id="t4tl">同一阈值在文本长度分桶上的不同保留结果</title>
+<desc id="d4tl">三个教学用合成样本桶（长正文、中等段落、短标题与导航）的语言得分沿横轴分布，同一条阈值线 0.65 在各桶中保留比例不同；保留样本用实心点，进入复核的样本用空心点。</desc>
+<rect width="1200" height="420" rx="22" fill="#fbfdfb" stroke="#dce5e3"/>
+<g font-family="Inter,Arial,'Microsoft YaHei',sans-serif">
+<text x="600" y="34" text-anchor="middle" font-size="15" fill="#536b75">合成教学样本：同一阈值 τ 在不同长度桶上产生不同的保留比例</text>
+<text x="90" y="72" font-size="13" font-weight="700" fill="#284b61">长正文</text>
+<text x="90" y="162" font-size="13" font-weight="700" fill="#284b61">中等段落</text>
+<text x="90" y="252" font-size="13" font-weight="700" fill="#284b61">短标题 / 导航</text>
+<g stroke="#dce5e3" stroke-width="1"><path d="M90 78 V340"/></g>
+<g fill="#176d6b"><circle cx="1048" cy="86" r="9"/><circle cx="996" cy="104" r="9"/><circle cx="904" cy="86" r="9"/><circle cx="821" cy="104" r="9"/></g>
+<g fill="none" stroke="#a34d35" stroke-width="2.5"><circle cx="729" cy="86" r="9"/><circle cx="657" cy="104" r="9"/></g>
+<g fill="#176d6b"><circle cx="976" cy="176" r="9"/><circle cx="852" cy="194" r="9"/><circle cx="790" cy="176" r="9"/></g>
+<g fill="none" stroke="#a34d35" stroke-width="2.5"><circle cx="737" cy="176" r="9"/><circle cx="687" cy="194" r="9"/><circle cx="574" cy="176" r="9"/></g>
+<g fill="#176d6b"><circle cx="790" cy="266" r="9"/></g>
+<g fill="none" stroke="#a34d35" stroke-width="2.5"><circle cx="677" cy="266" r="9"/><circle cx="543" cy="284" r="9"/><circle cx="460" cy="266" r="9"/><circle cx="409" cy="284" r="9"/></g>
+<path d="M759.5 60 V336" fill="none" stroke="#93641c" stroke-width="2.5" stroke-dasharray="7 6"/>
+<rect x="672" y="40" width="176" height="24" rx="6" fill="#fff4df" stroke="#dfbf7d"/>
+<text x="760" y="57" text-anchor="middle" font-size="12" font-weight="700" fill="#93641c">τ = 0.65</text>
+<path d="M90 356 H1120" fill="none" stroke="#6d8790" stroke-width="1.5"/>
+<g font-size="12" fill="#536b75" text-anchor="middle"><text x="90" y="380">0</text><text x="347" y="380">0.25</text><text x="605" y="380">0.50</text><text x="862" y="380">0.75</text><text x="1120" y="380">1.0</text></g>
+<text x="605" y="404" text-anchor="middle" font-size="12" fill="#536b75">分类器对目标语言的得分 s</text>
+<circle cx="130" cy="404" r="8" fill="#176d6b"/><text x="146" y="408" font-size="12" fill="#39474c">保留（实心）</text>
+<circle cx="270" cy="404" r="8" fill="none" stroke="#a34d35" stroke-width="2.5"/><text x="286" y="408" font-size="12" fill="#39474c">低置信度复核（空心）</text>
+<text x="1120" y="72" text-anchor="end" font-size="12" fill="#536b75">分数越高越像目标语言</text>
+</g>
+</svg>

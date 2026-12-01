@@ -73,6 +73,18 @@ for label, score in zip(labels, scores):
 </section>
 <section id="evaluation">
   <h2>如何校准阈值，而不是凭感觉选 0.5</h2>
+  <p>同一个阈值在不同长度、不同来源的文本上并不等价。短标题、导航词、代码片段和产品名提供的字符 n-gram 证据很少，得分往往整体偏低；长正文在特征归一化后相对稳定。因此阈值是否“合理”，取决于它在每个分桶里保留了什么、丢弃了什么，而不是单一全局数字。</p>
+  <figure class="diagram">
+    <img src="assets/diagrams/ch04-threshold-length.svg" alt="三个长度桶的语言得分分布与同一条阈值线">
+    <figcaption>图 2 · 教学示意：图中分数是合成的，不是 fastText 的真实输出，也不是论文统计。它只说明一个机制——同一条阈值线 τ 在长正文桶里留下多数样本，在短标题桶里只留下少数样本；因此阈值要按长度与来源分桶评估，并为中间地带保留复核桶。</figcaption>
+  </figure>
+  <p>具体做法是让路由输出三态决策，而不是二元删除：</p>
+  <div class="math-scroll" tabindex="0" role="region" aria-label="语言识别三态路由公式，可横向滚动" data-math-scroll>
+    <math display="block" aria-label="目标语言得分不低于高阈值时保留，介于低阈值与高阈值之间进入复核，低于低阈值时丢弃">
+      <mrow><mi>route</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mrow><mo>{</mo><mtable><mtr><mtd><mtext>keep</mtext></mtd><mtd><mrow><mi>s</mi><mo>(</mo><msub><mi>ℓ</mi><mi>t</mi></msub><mo>|</mo><mi>x</mi><mo>)</mo><mo>≥</mo><msub><mi>τ</mi><mtext>high</mtext></msub></mrow></mtd></mtr><mtr><mtd><mtext>review</mtext></mtd><mtd><mrow><msub><mi>τ</mi><mtext>low</mtext></msub><mo>≤</mo><mi>s</mi><mo>(</mo><msub><mi>ℓ</mi><mi>t</mi></msub><mo>|</mo><mi>x</mi><mo>)</mo><mo>&lt;</mo><msub><mi>τ</mi><mtext>high</mtext></msub></mrow></mtd></mtr><mtr><mtd><mtext>drop</mtext></mtd><mtd><mrow><mi>s</mi><mo>(</mo><msub><mi>ℓ</mi><mi>t</mi></msub><mo>|</mo><mi>x</mi><mo>)</mo><mo>&lt;</mo><msub><mi>τ</mi><mtext>low</mtext></msub></mrow></mtd></mtr></mtable></mrow></mrow>
+    </math>
+  </div>
+  <p class="small-note">两个阈值都是按数据集与目标语言设定的实验参数；复核桶的容量受人工或二次判定预算限制，所以复核比例要和吞吐量一起规划，而不是设得越大越好。</p>
   <ol>
     <li>按目标语言和来源分层抽样，人工标注真实语言标签；混合语言文档单独标记。</li>
     <li>按文本长度分桶，单独评估短文本与长文档。</li>
