@@ -41,13 +41,13 @@
 <section id="ngram">
 <h2>N-gram LM：有限上下文与平滑</h2>
 <p>N-gram 语言模型用前面最多 <math aria-label="n 减 1"><mi>n</mi><mo>−</mo><mn>1</mn></math> 个 token 估计下一个 token 的概率。最简单的最大似然估计会遇到稀疏问题：训练语料里没出现过的 n-gram 会得到零概率，整段文本的 PPL 就可能变成无穷大。Kneser–Ney 平滑通过折扣高频计数，并把折扣质量分配给低阶分布；其 continuation probability 让“在多少种不同上下文中出现过”也影响词的概率，而不只看总频次。</p>
-<p>CCNet 使用每种语言自己的 SentencePiece tokenizer，以及在目标高质量语料（论文示例为 Wikipedia）上训练的 5-gram Kneser–Ney 模型，并通过 KenLM 高效计算段落困惑度。这一设计回答的是“文本与目标语域有多接近”，而不是“文本本身有没有价值”。</p>
+<p>CCNet 使用每种语言自己的 SentencePiece tokenizer，以及在目标高质量语料（论文示例为 Wikipedia）上训练的 5-gram Kneser–Ney 模型，并通过 KenLM 高效计算段落困惑度。这一设计回答的是“文本与目标语域有多接近”，而不是“文本本身有没有价值”。图 1 把这条计算链完整画出：分词、模型打分、平均负对数似然、转成 ppl，每一步都会改变结果。</p>
 <figure class="diagram"><img src="assets/diagrams/ch10-perplexity.svg" alt="文本先经 SentencePiece 分词，再由目标语域 N-gram 语言模型逐 token 计算条件概率和平均负对数似然，最后转成困惑度并分层"><figcaption>图 1 · 困惑度依赖 tokenizer、语言模型训练语料和文本分段方式；跨模型直接比较数值通常没有意义。</figcaption></figure>
 </section>
 <section id="ccnet">
 <h2>CCNet：把 PPL 用作相对分层，而非一刀切</h2>
 <p>CCNet 的目标是构建多语言 Common Crawl 语料。它对每种语言训练目标域语言模型，计算每个段落的 perplexity，然后按每种语言各自的分布切成等量的 head、middle、tail 三部分。head 更接近目标域分布，tail 更远。</p>
-<p>一个非常重要的决定是：CCNet 没有直接删除 tail。作者指出，tail 中既有关键词列表等低质量文本，也可能包含口语化评论、专业论坛和与 Wikipedia 词汇分布差异较大的有效内容。论文认为困惑度是“相对不错”的质量代理，但不同语言的 PPL 分布会受到 Wikipedia 训练数据规模差异影响，因此按语言分别设定分位点。</p>
+<p>一个非常重要的决定是：CCNet 没有直接删除 tail。作者指出，tail 中既有关键词列表等低质量文本，也可能包含口语化评论、专业论坛和与 Wikipedia 词汇分布差异较大的有效内容。论文认为困惑度是“相对不错”的质量代理，但不同语言的 PPL 分布会受到 Wikipedia 训练数据规模差异影响，因此按语言分别设定分位点。图 2 展示的就是“每语言各自分位”这一点：三条分位线可以落在不同的绝对 PPL 上。</p>
 <figure class="diagram"><img src="assets/diagrams/ch10-ccnet-buckets.svg" alt="每种语言的段落按自身困惑度分位点切成等量的 head、middle、tail 三段：head 作为目标域候选，middle 结合其他信号采样，tail 进入抽样审计而非直接删除"><figcaption>图 2 · 困惑度分层是语言内的相对排名：相同分位在不同语言对应不同绝对 PPL，CCNet 因此按语言分别设分位点，并把 tail 留给抽样审计。</figcaption></figure>
 <div class="table-wrap"><table aria-label="CCNet：把 PPL 用作相对分层，而非一刀切"><thead><tr><th scope="col">分层</th><th scope="col">解释</th><th scope="col">可能包含</th><th scope="col">推荐用法</th></tr></thead><tbody>
 <tr><td>Head</td><td>低 PPL，接近目标语域</td><td>新闻、百科风格、书面说明</td><td>作为目标域相似度高的候选集</td></tr>
