@@ -20,10 +20,11 @@
 <div class="callout warning"><strong>纠正旧版关键事实：</strong>FineWeb-Edu 并非使用 fastText。公开的 FineWeb-Edu classifier 是基于 Snowflake Arctic Embed 的 BERT-like 回归模型，带单一标量回归输出。</div>
 </section>
 <section id="pipeline"><h2>FineWeb-Edu：Teacher → Labels → Student → Filter</h2>
+<p>图 1 是这一节的骨架，四个方框依次是：大模型在有限样本上打分、训练一个能批量打分的学生回归器、按阈值把连续分数变成保留/丢弃、再抽样人工审计。下面按这四步走。</p>
 <figure class="diagram"><img src="assets/diagrams/ch11-edu-labeling.svg" alt="FineWeb-Edu 先由 Llama 3 70B 给网页样本评分，再训练基于 Snowflake Arctic Embed 的学生回归模型，最后按阈值筛选并人工审计"><figcaption>图 1 · 大模型负责在有限样本上生成监督信号，轻量学生模型负责把判断扩展到大规模语料；标签噪声和学生模型误差是两层不同问题。</figcaption></figure>
 <h3>第一步：构建教师标签</h3><p>FineWeb-Edu 数据集说明记录：使用 Llama 3 70B Instruct 对 500,000 个 FineWeb 样本按 0–5 分标注教育价值，并围绕小学和初中知识设计评分焦点，避免模型把“技术术语密集”直接等同于“更有教育价值”。这是一项任务定义，不是跨所有学科和年龄段的通用教育量表。</p>
 <h3>第二步：训练学生回归器</h3><p>公开模型卡说明，训练集包含 450,000 条 Llama 3 标注样本；模型以 Snowflake Arctic Embed 为底座，增加单一回归头。模型卡描述冻结 encoder / embedding 层、训练回归头 20 个 epoch，学习率为 3×10<sup>−4</sup>。这说明学生模型学习的是教师分数的近似，而不是直接学习人类真值。</p>
-<h3>第三步：从分数到决策</h3><p>模型输出连续分数 <math aria-label="预测分数 y hat"><mover><mi>y</mi><mo>^</mo></mover></math>，数据流水线再应用阈值 <math aria-label="阈值 tau"><mi>τ</mi></math>。筛选策略是产品决策，不能把它混写成模型本身的能力。</p>
+<h3>第三步：从分数到决策</h3><p>模型输出连续分数 <math aria-label="预测分数 y hat"><mover><mi>y</mi><mo>^</mo></mover></math>，数据流水线再应用阈值 <math aria-label="阈值 tau"><mi>τ</mi></math>。筛选策略是产品决策，不能把它混写成模型本身的能力。图 2 用一张合成直方图说明阈值到底移动了什么：改变的是进入训练集的样本分布，而不是模型输出的分数本身。</p>
 <div class="math-scroll" tabindex="0" role="region" aria-label="教育分数回归和阈值决策公式，可横向滚动"><math display="block" aria-label="预测分数等于模型对文本的回归输出；保留决策等于预测分数大于等于阈值"><mrow><mover><mi>y</mi><mo>^</mo></mover><mo>=</mo><msub><mi>f</mi><mi>θ</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>,</mo><mspace width="1em"/><mi>keep</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>[</mo><mover><mi>y</mi><mo>^</mo></mover><mo>≥</mo><mi>τ</mi><mo>]</mo></mrow></math></div>
 <figure class="diagram"><img src="assets/diagrams/ch11-threshold.svg" alt="合成教育质量分数直方图，以 3 分阈值示意保留集合的边界"><figcaption>图 2 · 阈值改变的是进入训练集的样本分布；图中柱形为教学示意，不是 FineWeb-Edu 的真实分数直方图。</figcaption></figure>
 </section>
