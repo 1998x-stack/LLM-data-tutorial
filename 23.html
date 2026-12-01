@@ -35,6 +35,7 @@ executor.run()</code></pre>
 <p>这是一份官方示例的组件顺序，不是对任意 Common Crawl snapshot 的通用最优 recipe。URL 过滤、正文抽取器、语言识别模型和质量规则都需要按语言、来源和目标任务做抽样校准。</p></section>
 <section id="dedup"><h2>MinHash 去重为什么是多阶段作业</h2>
 <p>DataTrove 官方 MinHash 示例将去重拆成签名、分桶、聚类和过滤四个阶段：先为文档计算签名；再根据 bucket 找到候选相似对；随后构造重复簇；最后重新读取原始数据，按重复 ID 过滤并输出。这个结构避免把全部文档两两比较，但近似候选仍需理解其哈希、分桶和阈值参数。</p>
+<figure class="diagram"><img src="assets/diagrams/ch23-minhash-stages.svg" alt="MinHash 去重的四个阶段及阶段一与阶段四的输入一致性约束"><figcaption>图 2 · 四阶段之间有真实的写盘边界：阶段 1 与阶段 4 必须读同一份输入并采用同一任务分片，否则丢弃决策会落到错误的文档上。图中不给出具体 band 数量或 Jaccard 阈值，那些是待标定的实验参数。</figcaption></figure>
 <div class="callout warning"><strong>可复现性约束：</strong>官方示例明确要求最后的过滤阶段使用与签名阶段一致的输入和任务分配。改变输入快照、任务数或分片规则，会让 ID 与签名对应关系失效。MinHash 是近似候选检索机制，不等于语义等价判断。</div></section>
 <section id="operations"><h2>生产运行前的检查表</h2>
 <ul><li>锁定 DataTrove release、Python 版本、extras 和 tokenizer / language model 版本。</li><li>检查每个输入文件是否能被独立处理；官方文档提醒，一个文件通常由一个 task 处理，单个超大文件可能限制并行度。</li><li>任务数不应盲目超过文件数；同时评估每个 task 的数据量、内存、失败重试成本和日志空间。</li><li>将排除样本、运行日志、统计指标和最终产物分目录保存。</li><li>定义幂等写出策略，防止重跑造成重复输出或覆盖已有产物。</li><li>报告每阶段输入/输出文档数、token 数、丢弃原因、耗时和资源消耗。</li></ul></section>

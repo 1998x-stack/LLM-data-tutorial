@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="t23mh d23mh">
+<title id="t23mh">MinHash 去重的四阶段作业与输入一致性约束</title>
+<desc id="d23mh">阶段一读取原始文档计算签名，阶段二按 bucket 生成候选相似对，阶段三做全局聚类得到重复簇，阶段四重新读取同一份原始文档并按重复 ID 过滤输出；底部说明阶段一与阶段四必须使用同一输入快照和同一任务分片。</desc>
+<rect width="1200" height="420" rx="22" fill="#fbfdfb" stroke="#dce5e3"/>
+<g font-family="Inter,Arial,'Microsoft YaHei',sans-serif">
+<text x="600" y="32" text-anchor="middle" font-size="15" fill="#536b75">四个有写盘边界的阶段：每个阶段读上一步产物，而不是在内存里一路传下去</text>
+<rect x="40" y="96" width="230" height="140" rx="14" fill="#e8f0f7" stroke="#91abc0"/>
+<text x="155" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#284b61">1 · 签名</text>
+<text x="155" y="154" text-anchor="middle" font-size="13" fill="#304c5d">读原始文档</text>
+<text x="155" y="178" text-anchor="middle" font-size="13" fill="#304c5d">逐文档算 MinHash</text>
+<text x="155" y="212" text-anchor="middle" font-size="12" fill="#536b75">写：签名 + 文档 ID</text>
+<rect x="330" y="96" width="230" height="140" rx="14" fill="#f0eef9" stroke="#b0a7d3"/>
+<text x="445" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#665b9a">2 · 分桶</text>
+<text x="445" y="154" text-anchor="middle" font-size="13" fill="#514780">按 band 生成候选对</text>
+<text x="445" y="178" text-anchor="middle" font-size="13" fill="#514780">只比较同桶文档</text>
+<text x="445" y="212" text-anchor="middle" font-size="12" fill="#536b75">写：候选相似对</text>
+<rect x="620" y="96" width="230" height="140" rx="14" fill="#fff4df" stroke="#dfbf7d"/>
+<text x="735" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#93641c">3 · 聚类</text>
+<text x="735" y="154" text-anchor="middle" font-size="13" fill="#76551d">全局合并成重复簇</text>
+<text x="735" y="178" text-anchor="middle" font-size="13" fill="#76551d">选出代表文档</text>
+<text x="735" y="212" text-anchor="middle" font-size="12" fill="#536b75">写：簇 → 需丢弃 ID</text>
+<rect x="910" y="96" width="250" height="140" rx="14" fill="#e4f3f1" stroke="#86bdb5"/>
+<text x="1035" y="126" text-anchor="middle" font-size="15" font-weight="700" fill="#176d6b">4 · 过滤输出</text>
+<text x="1035" y="154" text-anchor="middle" font-size="13" fill="#176d6b">重新读取原始文档</text>
+<text x="1035" y="178" text-anchor="middle" font-size="13" fill="#176d6b">按 ID 丢弃重复项</text>
+<text x="1035" y="212" text-anchor="middle" font-size="12" fill="#536b75">写：去重后分片</text>
+<g stroke="#6d8790" stroke-width="2.5" fill="none"><path d="M272 166 H318"/><path d="M562 166 H608"/><path d="M852 166 H898"/></g>
+<g fill="#6d8790"><path d="M311 159 L327 166 L311 173Z"/><path d="M601 159 L617 166 L601 173Z"/><path d="M891 159 L907 166 L891 173Z"/></g>
+<text x="585" y="266" text-anchor="middle" font-size="12" fill="#93641c">此处发生全局聚合：候选对必须按簇归并</text>
+<rect x="40" y="286" width="1120" height="112" rx="14" fill="#f6f4fb" stroke="#b0a7d3" stroke-dasharray="7 6"/>
+<text x="60" y="316" font-size="13" font-weight="700" fill="#665b9a">一致性约束：阶段 1 与阶段 4 使用同一输入快照与同一任务分片</text>
+<text x="60" y="344" font-size="13" fill="#514780">改变输入快照、task 数或分片规则后，文档 ID 与签名的对应关系失效，阶段 4 的丢弃决策会作用到错误的文档上。</text>
+<text x="60" y="370" font-size="13" fill="#514780">重跑时应重新生成签名，而不是复用旧签名搭配新分片；候选命中只是“可能重复”，最终仍需精确校验或明确接受近似判定。</text>
+<path d="M155 244 V282" stroke="#665b9a" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+<path d="M1035 244 V282" stroke="#665b9a" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+</g>
+</svg>
